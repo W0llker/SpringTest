@@ -4,37 +4,38 @@ import org.example.webmvc.entity.Record;
 import org.example.webmvc.entity.RecordStatus;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
 import java.util.List;
 
 @Repository
 public class RecordDao {
-    private final List<Record> records = new ArrayList<Record>(
-            Arrays.asList(new Record("Take a shower", RecordStatus.ACTIVE),
-                    new Record("Buy flowers", RecordStatus.DONE),
-                    new Record("Go to the gym", RecordStatus.ACTIVE)
-            )
-    );
+    @PersistenceContext
+    private EntityManager entityManager;
+
 
     public List<Record> findAllRecords() {
-        return new ArrayList<>(records);
+        List<Record> records = entityManager.createQuery("from Record order by id asc", Record.class).getResultList();
+        return records;
     }
+
 
     public void saveRecord(Record record) {
-        records.add(record);
+        entityManager.persist(record);
     }
+
 
     public void updateRecord(int id, RecordStatus newStatus) {
-        for (Record record : records) {
-            if (record.getId() == id) {
-                record.setStatus(newStatus);
-                break;
-            }
-        }
+        var query = entityManager.createQuery("update Record set status = :status where id = :id")
+                .setParameter("status", newStatus)
+                .setParameter("id", id);
+        query.executeUpdate();
     }
 
+
     public void deleteRecord(int id) {
-        records.removeIf(record -> record.getId() == id);
+        var query = entityManager.createQuery("delete from Record where id = :id")
+                .setParameter("id", id);
+        query.executeUpdate();
     }
 }

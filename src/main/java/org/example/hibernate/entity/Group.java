@@ -1,8 +1,7 @@
 package org.example.hibernate.entity;
 
 import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
+
 
 import javax.persistence.*;
 import java.util.ArrayList;

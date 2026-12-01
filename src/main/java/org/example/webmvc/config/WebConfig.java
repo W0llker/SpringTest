@@ -11,7 +11,7 @@ import org.springframework.web.servlet.view.InternalResourceViewResolver;
 
 @Configuration
 @EnableWebMvc // -> активирует поддержку mvc
-@ComponentScan("org.example")
+@ComponentScan("org.example.webmvc")
 public class WebConfig implements WebMvcConfigurer {
     // -> помогает Spring находить наши jsp
     @Bean(name = "viewResolver")

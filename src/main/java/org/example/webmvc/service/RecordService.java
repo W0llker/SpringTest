@@ -1,23 +1,31 @@
 package org.example.webmvc.service;
 
 import org.example.webmvc.dao.RecordDao;
+import org.example.webmvc.dao.RecordDataJPARepository;
 import org.example.webmvc.dto.RecordContainerDto;
 import org.example.webmvc.entity.Record;
 import org.example.webmvc.entity.RecordStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional
 public class RecordService {
+
     private final RecordDao recordDao;
 
+    private final RecordDataJPARepository recordDataJPARepository;
+
     @Autowired
-    public RecordService(RecordDao recordDao) {
+    public RecordService(RecordDao recordDao, RecordDataJPARepository recordDataJPARepository) {
         this.recordDao = recordDao;
+        this.recordDataJPARepository = recordDataJPARepository;
     }
+
 
     public RecordContainerDto findAllRecords(String filterMode) {
         var records = recordDao.findAllRecords();
@@ -42,9 +50,10 @@ public class RecordService {
 
     public void saveRecord(String title) {
         if (title != null && !title.isBlank())
-            recordDao.saveRecord(new Record(title));
+            recordDataJPARepository.save(new Record(title));
 
     }
+
 
     public void updateRecordStatus(int id, RecordStatus newStatus) {
         recordDao.updateRecord(id, newStatus);

@@ -1,21 +1,50 @@
 package org.example.webmvc.entity;
 
+import lombok.Data;
+import org.example.webmvc.dao.RecordDataJPARepository;
+import org.hibernate.annotations.CreationTimestamp;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import javax.persistence.*;
+import java.util.Date;
+
+
+@Entity
+@Table(name = "records")
+//@EntityListeners(AuditingEntityListener.class)
+@Data
 public class Record {
-    private static int counterSequence = 0;
-    public final int id;
-    public final String title;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public int id;
+
+    @Column(name = "title", nullable = false, length = 100)
+    public String title;
+
+    @Column(name = "status", nullable = false)
+    @Enumerated(EnumType.STRING)
     public RecordStatus status;
 
-    public Record(String title, RecordStatus status) {
-        this.title = title;
-        this.status = status;
-        this.id = counterSequence++;
+//    @CreatedDate
+//    @Temporal(TemporalType.TIMESTAMP)
+//    private Date createDate;
+
+    public Record() {
     }
 
     public Record(String title) {
         this.title = title;
         this.status = RecordStatus.ACTIVE;
-        this.id = counterSequence++;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public RecordStatus getStatus() {
@@ -30,7 +59,7 @@ public class Record {
         return title;
     }
 
-    public int getId() {
-        return id;
+    public void setTitle(String title) {
+        this.title = title;
     }
 }
